@@ -1,13 +1,8 @@
-from dotenv import load_dotenv
-load_dotenv()
-
-import os
-from openai import OpenAI
 import streamlit as st
 import google.generativeai as genai
 
-# Get Gemini API key from .env
-api_key = os.environ.get("GEMINI_API_KEY")
+# Get Gemini API key from Streamlit secrets
+api_key = st.secrets["GEMINI_API_KEY"]
 
 # Configure the Gemini client
 genai.configure(api_key=api_key)
